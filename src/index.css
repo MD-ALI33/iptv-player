@@ -1,0 +1,207 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #050608;
+  --surface: #0d1016;
+  --ink: #f5f7fc;
+  --muted: #a8b0bf;
+  --accent: #1769f5;
+  --line: #252b36;
+  --radius: 7px;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Manrope', Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--ink);
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: 'Manrope', Arial, sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+.wrap {
+  width: min(1280px, calc(100% - 96px));
+  margin-inline: auto;
+}
+
+@media (max-width: 900px) {
+  .wrap {
+    width: min(1280px, calc(100% - 48px));
+  }
+}
+
+@media (max-width: 480px) {
+  .wrap {
+    width: calc(100% - 36px);
+  }
+}
+
+/* Marquee & Carousel Keyframes */
+@keyframes announcement-drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes cinema-pan {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.04) translate3d(-1%, -0.5%, 0);
+  }
+}
+
+@keyframes cinema-light {
+  0% {
+    transform: translate3d(-40%, 0, 0) skewX(-18deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.45;
+  }
+  80% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(140%, 0, 0) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes final-pan {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.045);
+  }
+}
+
+@keyframes price-refresh {
+  0% {
+    opacity: 0.35;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes logo-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes hub-contact-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+.animate-announcement {
+  animation: announcement-drift 64s linear infinite;
+}
+
+.animate-announcement:hover,
+.animate-announcement:focus-within {
+  animation-play-state: paused;
+}
+
+.animate-cinema-pan {
+  animation: cinema-pan 22s ease-in-out infinite alternate;
+}
+
+.animate-cinema-light {
+  animation: cinema-light 16s ease-in-out infinite;
+}
+
+.animate-final-pan {
+  animation: final-pan 24s ease-in-out infinite alternate;
+}
+
+.animate-logo-scroll {
+  animation: logo-scroll 48s linear infinite;
+}
+
+.animate-logo-scroll:hover {
+  animation-play-state: paused;
+}
+
+.animate-price-refresh {
+  animation: price-refresh 0.28s ease-out both;
+}
+
+.animate-hub-float {
+  animation: hub-contact-float 2.3s ease-in-out infinite;
+}
+
+/* Global motion pause toggle & prefers-reduced-motion */
+.motion-paused .animate-announcement,
+.motion-paused .animate-cinema-pan,
+.motion-paused .animate-cinema-light,
+.motion-paused .animate-final-pan,
+.motion-paused .animate-logo-scroll,
+.motion-paused .animate-hub-float {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-announcement,
+  .animate-cinema-pan,
+  .animate-cinema-light,
+  .animate-final-pan,
+  .animate-logo-scroll,
+  .animate-hub-float,
+  .animate-price-refresh {
+    animation: none !important;
+  }
+}
+
+/* Glossy Button Sheen */
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.24), transparent);
+  transform: translateX(-160%);
+  transition: transform 0.55s ease;
+  pointer-events: none;
+}
+
+.btn-sheen:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(18, 99, 232, 0.35);
+}
+
+.btn-sheen:hover::after {
+  transform: translateX(280%);
+}
